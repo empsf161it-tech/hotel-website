@@ -399,6 +399,8 @@ Header Style
 .header-area .main-nav {
   background: transparent;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .header-area .main-nav .logo {
@@ -407,15 +409,18 @@ Header Style
   -o-transition: all 0.3s ease 0s;
   transition: all 0.3s ease 0s;
   display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .header-area .main-nav .logo h1 {
   line-height: 100px;
-  font-size: 28px;
+  font-size: 24px;
   text-transform: uppercase;
   color: #1e1e1e;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 .background-header .main-nav .logo h1 {
@@ -423,15 +428,15 @@ Header Style
 }
 
 .header-area .main-nav ul.nav {
-  flex-basis: 100%;
   margin-top: 30px;
-  justify-content: right;
+  justify-content: flex-end;
   -webkit-transition: all 0.3s ease 0s;
   -moz-transition: all 0.3s ease 0s;
   -o-transition: all 0.3s ease 0s;
   transition: all 0.3s ease 0s;
   position: relative;
   z-index: 999;
+  white-space: nowrap;
 }
 
 .header-area .main-nav .nav li:last-child {
@@ -618,14 +623,22 @@ Header Style
 }
 
 @media (max-width: 1200px) {
-  .header-area .main-nav .nav li {
-    padding-left: 5px;
-    padding-right: 5px;
+  .header-area .main-nav .logo h1 {
+    font-size: 20px;
+    letter-spacing: 1px;
   }
-
+  .header-area .main-nav .nav li {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .header-area .main-nav .nav li a {
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 14px;
+  }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .background-header .main-nav {
     box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);
     border-radius: 0px 0px 25px 25px;
@@ -679,10 +692,34 @@ Header Style
   .header-area.header-sticky .nav li.search-icon a {
     width: 100%;
   }
-  .header-area .nav li:last-child a {
+  .header-area .main-nav .nav li:last-child {
+    display: block !important;
+    background-color: #f35525 !important;
+    border-top: none !important;
+    border-radius: 0px 0px 15px 15px;
+    margin-top: 5px;
+  }
+  .header-area .main-nav .nav li:last-child a {
+    background-color: #f35525 !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    text-align: center;
+    border-radius: 0px 0px 15px 15px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 50px;
+    line-height: 50px;
+    padding-left: 0px !important;
+  }
+  .header-area .main-nav .nav li:last-child a i {
     background-color: transparent !important;
-    font-weight: 300 !important;
-    text-transform: capitalize !important;
+    width: auto !important;
+    height: auto !important;
+    line-height: inherit !important;
+    margin-right: 4px !important;
+    color: #fff !important;
   }
   .header-area {
     padding: 0px 15px;
@@ -740,7 +777,7 @@ Banner Style
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
-  padding: 220px 20% 320px 20%;
+  padding: 220px 15% 320px 15%;
   margin-top: 0px;
 }
 
@@ -773,13 +810,16 @@ Banner Style
 }
 
 .main-banner .item h2 {
-  font-size: 62px;
+  font-size: 54px;
   font-weight: 700;
   text-transform: uppercase;
   color: #fff;
-  line-height: 72px;
-  width: 50%;
+  line-height: 66px;
+  width: 75%;
+  max-width: 850px;
   margin-bottom: 0px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .main-banner .owl-dots {
@@ -851,30 +891,33 @@ Featured Style
 }
 
 .featured .left-image img {
-  padding-left: 55px;
+  padding-left: 0px;
+  border-radius: 10px;
+  width: 100%;
 }
 
 .featured .left-image a {
   display: inline-block;
-  width: 110px;
-  height: 110px;
-  line-height: 110px;
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
   background-color: #f35525;
   border-radius: 50%;
   text-align: center;
   position: absolute;
-  left: 0;
-  bottom: -55px;
+  left: 20px;
+  bottom: -40px;
+  box-shadow: 0px 5px 15px rgba(243, 85, 37, 0.4);
 }
 
 .featured .section-heading {
-  margin-left: 10px;
-  margin-right: 10px;
-  margin-bottom: 60px;
+  margin-left: 0px;
+  margin-right: 0px;
+  margin-bottom: 40px;
 }
 
 .featured .section-heading h2 {
-  width: 70%;
+  width: 100%;
 }
 
 .featured .accordion {
@@ -1016,9 +1059,13 @@ Fun Facts Style
   background-color: #ffeee9;
   position: relative;
   border-radius: 10px;
-  width: 270px;
-  padding: 20px 0px;
-  display: inline-block;
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
 }
 
 .fun-facts .counter h2,
@@ -1087,16 +1134,19 @@ Best Deal Style
 
 .best-deal .tabs-content ul.nav-tabs {
   border-bottom: none !important;
-  margin-bottom: 80px;
-  align-items: end;
-  justify-content: end;
-  margin-top: -130px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 0px;
 }
 
 .best-deal .tabs-content ul.nav-tabs li {
   padding-right: 0px;
   border-right: none;
-  margin-left: 20px;
+  margin: 4px;
 }
 
 .best-deal .info-table {
@@ -1152,15 +1202,24 @@ Properties Style
 --------------------------------------------- 
 */
 
+.properties .row > [class*="col-"] {
+  display: flex;
+  margin-bottom: 30px;
+}
+
 .properties .item {
   background-color: #fafafa;
   border-radius: 10px;
   padding: 30px;
-  margin-bottom: 30px;
+  margin-bottom: 0px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .properties .item img {
   border-radius: 10px;
+  width: 100%;
 }
 
 .properties .item span.category {
@@ -1176,11 +1235,23 @@ Properties Style
 
 .properties .item h4 {
   font-size: 19px;
-  margin: 25px 0px;
+  margin: 20px 0px 15px 0px;
+  min-height: 52px;
 }
 
 .properties .item h4 a {
   color: #1e1e1e;
+}
+
+.properties .item ul {
+  border-bottom: 1px solid #eaeaea;
+  margin-bottom: 25px;
+  padding-bottom: 25px;
+  flex-grow: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  min-height: 105px;
 }
 
 .properties .item ul li {
@@ -1188,6 +1259,7 @@ Properties Style
   font-size: 15px;
   color: #4a4a4a;
   margin-right: 20px;
+  margin-bottom: 6px;
 }
 
 .properties .item ul li span {
@@ -1195,23 +1267,17 @@ Properties Style
   color: #1e1e1e;
 }
 
-.properties .item ul {
-  border-bottom: 1px solid #eaeaea;
-  margin-bottom: 30px;
-  padding-bottom: 30px;
-}
-
 .properties .item h6 {
   font-size: 20px;
   color: #f35525;
-  margin-top: 6px;
   display: inline-block;
   float: right;
-  margin-top: 30px;
+  margin-top: 25px;
 }
 
 .properties .item .main-button {
   text-align: center;
+  margin-top: auto;
 }
 
 
@@ -1609,51 +1675,68 @@ Contact Page Style
 }
 
 .contact-page .section-heading {
-  margin-bottom: 40px;
-  margin-right: 280px;
+  margin-bottom: 30px;
+  margin-right: 0px;
 }
 
 .contact-page p {
-  margin-bottom: 50px;
+  margin-bottom: 40px;
 }
 
 .contact-page .item {
   border-radius: 10px;
   box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);
-  padding: 35px 30px;
+  padding: 22px 20px;
   background-color: #fff;
-  display: inline-block;
-  min-width: 360px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
-.contact-page .phone {
-  margin-bottom: 30px;
+.contact-page .phone,
+.contact-page .email {
+  margin-bottom: 20px;
 }
 
 .contact-page .item img {
-  float: left;
-  margin-right: 25px;
-  vertical-align: middle;
+  float: none;
+  margin-right: 0;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  max-width: 48px;
+  object-fit: contain;
 }
 
 .contact-page .item h6 {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
-  vertical-align: middle;
+  margin-bottom: 0;
+  color: #1e1e1e;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
 }
 
 .contact-page .item h6 span {
-  font-size: 15px;
-  color: #aaaaaa;
+  font-size: 13px;
+  color: #7a7a7a;
   font-weight: 400;
+  display: block;
+  margin-top: 4px;
 }
 
 .contact-page #contact-form {
-  margin-left: 30px;
+  margin-left: 0px;
   border-radius: 10px;
   box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);
   padding: 35px 30px;
   background-color: #fff;
+  width: 100%;
 }
 
 .contact-page #contact-form label {
@@ -1716,24 +1799,99 @@ body {
   .header-area .main-nav .logo h1 {
     line-height: 80px !important;
   }
+  .main-banner .item {
+    padding: 120px 20px 160px 20px !important;
+  }
+  .main-banner .item h2 {
+    font-size: 26px !important;
+    line-height: 34px !important;
+    width: 100% !important;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .main-banner .item h2 br {
+    display: none;
+  }
+  .main-banner .item span.category {
+    font-size: 13px;
+    padding: 5px 12px;
+    margin-bottom: 15px;
+  }
+  .main-banner .owl-dots {
+    left: 20px;
+    bottom: 25px;
+  }
+  .main-banner .owl-nav .owl-prev i {
+    left: 10px;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    font-size: 18px;
+  }
+  .main-banner .owl-nav .owl-next i {
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    font-size: 18px;
+  }
+  .section-heading h2 {
+    font-size: 26px !important;
+    line-height: 36px !important;
+    width: 100% !important;
+  }
+  .page-heading h3 {
+    font-size: 26px !important;
+    line-height: 36px !important;
+  }
   .best-deal .tabs-content .nav-link {
     font-size: 14px;
-    padding: 0px 15px;
+    padding: 0px 16px;
     height: 44px;
     line-height: 44px;
   }
+  .best-deal .tabs-content ul.nav-tabs {
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 35px;
+  }
   .best-deal .tabs-content ul.nav-tabs li {
-    margin: 0px 5px;
+    margin: 6px 4px;
+    display: inline-block;
   }
   .properties ul.properties-filter li a {
     font-size: 14px;
-    padding: 10px 15px;
+    padding: 10px 16px;
   }
   .properties ul.properties-filter li {
-    margin: 5px;
+    margin: 6px 4px;
+    display: inline-block;
   }
   .header-area .main-nav .nav li:last-child {
-    display: none;
+    display: block !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-banner .item {
+    padding: 100px 15px 140px 15px !important;
+  }
+  .main-banner .item h2 {
+    font-size: 22px !important;
+    line-height: 30px !important;
+  }
+  .best-deal .tabs-content ul.nav-tabs {
+    gap: 8px;
+    margin-bottom: 25px;
+  }
+  .best-deal .tabs-content .nav-link {
+    font-size: 13px;
+    padding: 0px 12px;
+    height: 40px;
+    line-height: 40px;
+  }
+  .best-deal .tabs-content ul.nav-tabs li {
+    margin: 5px 3px;
   }
 }
 
@@ -1742,20 +1900,29 @@ body {
     display: none;
   }
   .header-area .main-nav .logo h1 {
-    line-height: 100px;
+    font-size: 18px;
+    letter-spacing: 1px;
+    line-height: 80px !important;
   }
   .background-header .main-nav .logo h1 {
     line-height: 80px;
   }
   .header-area .main-nav .nav li a {
-    padding-left: 3px;
-    padding-right: 3px;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 13px;
   }
   .header-area .main-nav .nav li:last-child a {
-    padding-right: 15px;
+    padding-right: 12px;
+    font-size: 13px;
+  }
+  .main-banner .item {
+    padding: 160px 8% 220px 8%;
   }
   .main-banner .item h2 {
     width: 100%;
+    font-size: 38px;
+    line-height: 48px;
   }
   .featured .section-heading {
     margin-left: 0px;
@@ -1778,6 +1945,9 @@ body {
   .best-deal .tabs-content ul.nav-tabs {
     margin-top: 0px;
     justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
   }
   .best-deal .info-table {
     margin-bottom: 45px;
@@ -1833,6 +2003,36 @@ body {
     width: 100%;
   }
   .contact-page .section-heading {
-    margin-right: 100px;
+    margin-right: 0px;
+  }
+  .contact-content #contact-form {
+    margin-left: 0px;
+  }
+  .properties .item h4 {
+    font-size: 17px;
+    min-height: 48px;
+  }
+  .properties .item ul {
+    min-height: 95px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header-area .main-nav .logo h1 {
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+  .featured .info-table {
+    padding: 25px 15px;
+  }
+  .featured .info-table ul li {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+  }
+  .featured .info-table ul li h4 {
+    font-size: 15px;
+  }
+  .contact-content #contact-form {
+    margin-left: 0px;
   }
 }
